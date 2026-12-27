@@ -1,0 +1,176 @@
+/* Diseño de Te alcanzo. Los colores principales están en :root */
+:root {
+  --bg:#f3f5f4;
+  --card:#fff;
+  --ink:#14231c;
+  --mut:#526059;
+  --green:#00694a;
+  --line:#cbd5d0;
+  --yellow:#ffcc29;
+  color-scheme:light;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media(prefers-color-scheme:dark) {
+  :root:not([data-theme=light]) {
+    --bg:#0f1814;
+    --card:#18251f;
+    --ink:#eaf1ed;
+    --mut:#a3b3aa;
+    --line:#31443b;
+    color-scheme:dark;
+  }
+}
+:root[data-theme=dark] {
+  --bg:#0f1814;
+  --card:#18251f;
+  --ink:#eaf1ed;
+  --mut:#a3b3aa;
+  --line:#31443b;
+  color-scheme:dark;
+}
+* {
+  box-sizing:border-box;
+}
+body {
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font:400 1rem/1.55 Overpass,system-ui,sans-serif;
+}
+main,header,footer {
+  max-width:46rem;
+  margin:auto;
+  padding:1rem;
+}
+header {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+header b {
+  font-weight:900;
+  font-size:1.5rem;
+}
+h1 {
+  font-size:clamp(2rem,8vw,3.2rem);
+  line-height:1.05;
+  font-weight:900;
+  margin:.5rem 0 1rem;
+}
+h2 {
+  margin:2.5rem 0 .75rem;
+  font-size:1.4rem;
+}
+.cartel {
+  background:var(--green);
+  color:#fff;
+  border-radius:1rem;
+  padding:1rem;
+  box-shadow:inset 0 0 0 4px var(--green),inset 0 0 0 7px #fff;
+}
+.cartel form {
+  display:grid;
+  gap:.75rem;
+  padding:.6rem;
+}
+label {
+  display:grid;
+  gap:.2rem;
+  font-weight:600;
+}
+input,select {
+  font:inherit;
+  padding:.65rem;
+  border-radius:.4rem;
+  border:1px solid var(--line);
+  background:var(--card);
+  color:var(--ink);
+  width:100%;
+  min-width:0;
+}
+button {
+  font:inherit;
+  font-weight:800;
+  border:0;
+  border-radius:.4rem;
+  padding:.7rem 1rem;
+  background:var(--yellow);
+  color:#14231c;
+  cursor:pointer;
+}
+:focus-visible {
+  outline:3px solid var(--yellow);
+  outline-offset:2px;
+}
+.viaje {
+  display:grid;
+  grid-template-columns:1fr auto;
+  gap:.2rem 1rem;
+  background:var(--card);
+  border-bottom:1px solid var(--line);
+  padding:.9rem;
+}
+.viaje strong {
+  font-size:1.15rem;
+}
+.viaje span {
+  color:var(--mut);
+}
+.viaje button {
+  grid-column:2;
+  grid-row:1/3;
+  align-self:center;
+}
+li {
+  margin-bottom:.8rem;
+}
+li::marker {
+  font-weight:900;
+  font-size:1.4rem;
+  color:var(--green);
+}
+.bajada {
+  font-size:1.2rem;
+  color:var(--mut);
+}
+.rutas {
+  display:flex;
+  flex-wrap:wrap;
+  gap:.5rem;
+  margin-top:1rem;
+}
+.rutas button {
+  background:var(--card);
+  color:var(--ink);
+  border:2px solid var(--green);
+  border-radius:2rem;
+}
+.cartel button {
+  font-size:1.2rem;
+  padding:.9rem;
+}
+.viaje {
+  border:1px solid var(--line);
+  border-left:.5rem solid var(--green);
+  border-radius:.6rem;
+  margin-bottom:.6rem;
+}
+.pub {
+  display:grid;
+  gap:.75rem;
+}
+.fila {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(12rem,1fr));
+  gap:.75rem;
+}
+#aviso,#ok {
+  min-height:1.5em;
+  font-weight:600;
+}
+footer {
+  color:var(--mut);
+  font-size:.9rem;
+}
