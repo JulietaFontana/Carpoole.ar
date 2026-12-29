@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Te alcanzo: viajes compartidos en Argentina</title>
+<link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header><b>Te alcanzo</b><button id="ir">Publicar viaje</button></header>
+<main>
+<h1>¿Vas para allá? Te alcanzo.</h1>
+<p class="bajada">Compartí el auto y los gastos entre ciudades.</p>
+<datalist id="ciudades"></datalist>
+<div class="cartel"><form id="buscar">
+<div class="fila"><label>Salgo de<input id="de" list="ciudades" required autocomplete="off" placeholder="Escribí una ciudad"></label><label>Voy a<input id="a" list="ciudades" required autocomplete="off" placeholder="Escribí una ciudad"></label></div>
+<button>Buscar viajes</button>
+</form></div>
+<div id="rutas" class="rutas"></div>
+<h2 id="titulo">Próximos viajes (ejemplos)</h2>
+<div id="lista"></div>
+<p id="aviso" role="status"></p>
+<h2>Cómo funciona</h2>
+<ol>
+<li>Quien maneja publica su recorrido, horario y lugares libres.</li>
+<li>Quien viaja busca y pide un asiento.</li>
+<li>Viajan juntos, dividen los gastos y después se califican.</li>
+</ol>
+<h2>Para viajar con confianza</h2>
+<p>Lo que planeamos sumar antes de abrir al público: verificación de identidad, control de licencia y seguro del conductor, estrellas y recomendaciones de ambas partes.</p>
+<h2 id="publicar">Publicá tu viaje</h2>
+<form class="pub" id="nuevo">
+<div class="fila"><label>Tu nombre<input id="n" required maxlength="30"></label><label>Día y hora<input id="f" type="datetime-local" required></label></div>
+<div class="fila"><label>Desde<input id="pde" list="ciudades" required autocomplete="off" placeholder="Escribí una ciudad"></label><label>Hasta<input id="pa" list="ciudades" required autocomplete="off" placeholder="Escribí una ciudad"></label></div>
+<div class="fila"><label>Lugares libres<input id="l" type="number" min="1" max="4" value="3" required></label><label>Aporte por persona ($)<input id="p" type="number" min="0" required></label></div>
+<button>Publicar viaje</button>
+<p id="ok" role="status"></p>
+</form>
+</main>
+<footer>Versión de prueba: los viajes son de ejemplo y lo que publiques se borra al recargar.</footer>
+<script>
+const $=id=>document.getElementById(id);
+const ciudades=["General Madariaga","Pinamar","Mar del Plata","Villa Gesell","Buenos Aires","Rosario","Santa Fe","Córdoba","Mendoza","Tandil","Bahía Blanca"];
+ciudades.forEach(c=>$("ciudades").append(new Option(c)));
+const norm=t=>t.trim().toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+const viajes=[
+["General Madariaga","Pinamar","Lun 7:30","Sofía (ejemplo)",3],
+["General Madariaga","Mar del Plata","Mar 6:00","Martín (ejemplo)",2],
+["Pinamar","Mar del Plata","Vie 18:00","Lucía (ejemplo)",1],
+["Rosario","Santa Fe","Sáb 9:00","Ana (ejemplo)",3],
+["Mar del Plata","General Madariaga","Dom 20:00","Diego (ejemplo)",3]
+].map(([de,a,cuando,quien,libres])=>({de,a,cuando,quien,libres}));
+function pintar(lista){
+ $("lista").replaceChildren(...lista.map(v=>{
+  const d=document.createElement("div");d.className="viaje";
+  const t=document.createElement("strong");t.textContent=v.de+" a "+v.a;
+  const s=document.createElement("span");s.textContent=v.cuando+", con "+v.quien+". Lugares: "+v.libres+(v.precio?". $"+v.precio:"");
+  const b=document.createElement("button");b.textContent=v.libres?"Pedir asiento":"Completo";b.disabled=!v.libres;
+  b.onclick=()=>{v.libres--;pintar(lista);$("aviso").textContent="Asiento pedido a "+v.quien+" (simulación)."};
+  d.append(t,s,b);return d}));
+ if(!lista.length)$("lista").textContent="Todavía no hay viajes para ese recorrido. Podés publicar el tuyo más abajo.";
+}
+$("buscar").onsubmit=e=>{e.preventDefault();$("aviso").textContent="";$("titulo").textContent="Resultados";pintar(viajes.filter(v=>norm(v.de)===norm($("de").value)&&norm(v.a)===norm($("a").value)))};
+$("ir").onclick=()=>$("publicar").scrollIntoView();
+$("nuevo").onsubmit=e=>{e.preventDefault();
+ if(norm($("pde").value)===norm($("pa").value)){$("ok").textContent="Elegí un destino distinto del origen.";return}
+ viajes.unshift({de:$("pde").value.trim(),a:$("pa").value.trim(),cuando:new Date($("f").value).toLocaleString("es-AR",{weekday:"short",day:"numeric",month:"numeric",hour:"2-digit",minute:"2-digit"}),quien:$("n").value,libres:+$("l").value,precio:$("p").value});
+ $("titulo").textContent="Próximos viajes";pintar(viajes);$("ok").textContent="Viaje publicado. Aparece primero en la lista."};
+for(const [de,a] of [["General Madariaga","Pinamar"],["Pinamar","Mar del Plata"],["Rosario","Santa Fe"]]){
+ const b=document.createElement("button");b.type="button";b.textContent=de+" a "+a;
+ b.onclick=()=>{$("de").value=de;$("a").value=a;$("buscar").requestSubmit()};$("rutas").append(b)}
+pintar(viajes);
+</script>
+</body>
+</html>
